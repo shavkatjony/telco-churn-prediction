@@ -1,0 +1,147 @@
+{
+  "H1": {
+    "reported_auc": 0.8421271538918598,
+    "observed_auc": 0.8421271538918598,
+    "verdict": "CONFIRMED"
+  },
+  "H2": {
+    "max_abs_probability_diff": 7.969308546407206e-11,
+    "verdict": "CONFIRMED"
+  },
+  "H3": {
+    "n_splits": 30,
+    "auc_mean": 0.845746036666753,
+    "auc_std": 0.009701290358894409,
+    "auc_min": 0.8249786871270247,
+    "auc_max": 0.8617582474359968,
+    "reported_auc_percentile": 33.33333333333333,
+    "suggested_regression_floor": 0.8263434559489642,
+    "verdict": "CONFIRMED"
+  },
+  "H4": {
+    "auc_ci95_low": 0.82048492905395,
+    "auc_ci95_high": 0.862595256897093,
+    "ci_width": 0.04211032784314306,
+    "verdict": "CONFIRMED"
+  },
+  "H5": {
+    "mean_predicted": 0.41504863233707945,
+    "observed_churn_rate": 0.2654364797728886,
+    "gap": 0.14961215256419086,
+    "brier": 0.1672110578570667,
+    "brier_of_constant_base_rate": 0.19497995497866552,
+    "ece_10_bins": 0.14961215256419083,
+    "bands": {
+      "Low": {
+        "n": 651,
+        "mean_predicted": 0.1273045493151779,
+        "observed_churn": 0.053763440860215055
+      },
+      "Medium": {
+        "n": 281,
+        "mean_predicted": 0.4724099973840878,
+        "observed_churn": 0.2597864768683274
+      },
+      "High": {
+        "n": 477,
+        "mean_predicted": 0.7739644697983972,
+        "observed_churn": 0.5576519916142557
+      }
+    },
+    "verdict": "REJECTED"
+  },
+  "H6": {
+    "segments": [
+      {
+        "segment": "Contract=Month-to-month",
+        "n": 773,
+        "churn_rate": 0.425614489003881,
+        "auc": 0.7432774720008763
+      },
+      {
+        "segment": "Contract=One year",
+        "n": 300,
+        "churn_rate": 0.12,
+        "auc": 0.7384259259259259
+      },
+      {
+        "segment": "Contract=Two year",
+        "n": 336,
+        "churn_rate": 0.026785714285714284,
+        "auc": 0.7431192660550459
+      },
+      {
+        "segment": "tenure_group=0-1 yr",
+        "n": 449,
+        "churn_rate": 0.47884187082405344,
+        "auc": 0.7445239515006956
+      },
+      {
+        "segment": "tenure_group=1-2 yr",
+        "n": 206,
+        "churn_rate": 0.2912621359223301,
+        "auc": 0.8188356164383562
+      },
+      {
+        "segment": "tenure_group=2-4 yr",
+        "n": 304,
+        "churn_rate": 0.21052631578947367,
+        "auc": 0.7983723958333333
+      },
+      {
+        "segment": "tenure_group=4-6 yr",
+        "n": 450,
+        "churn_rate": 0.07777777777777778,
+        "auc": 0.8282271944922548
+      },
+      {
+        "segment": "InternetService=DSL",
+        "n": 484,
+        "churn_rate": 0.20041322314049587,
+        "auc": 0.8189616132555476
+      },
+      {
+        "segment": "InternetService=Fiber optic",
+        "n": 613,
+        "churn_rate": 0.4110929853181077,
+        "auc": 0.7780360990194786
+      },
+      {
+        "segment": "InternetService=No",
+        "n": 312,
+        "churn_rate": 0.08012820512820513,
+        "auc": 0.8952613240418119
+      }
+    ],
+    "worst_segment": "Contract=One year",
+    "worst_auc": 0.7384259259259259,
+    "verdict": "REJECTED"
+  },
+  "H7": {
+    "new_joiners": 2186,
+    "new_joiner_churn_rate": 0.47438243366880145,
+    "out_of_cohort_auc": 0.7694636986755494,
+    "in_distribution_auc": 0.7794161708684673,
+    "out_of_cohort_mean_predicted": 0.6117248810335457,
+    "in_distribution_mean_predicted": 0.6631173688656316,
+    "verdict": "CONFIRMED"
+  },
+  "H8": {
+    "probes": {
+      "tenure as text '3'": "CRASH (TypeError)",
+      "tenure as fraction 3.7": "ACCEPTED (p=0.913)",
+      "SeniorCitizen as bool True": "ACCEPTED (p=0.927)",
+      "TotalCharges 9000 after 1 month": "ACCEPTED (p=0.959)",
+      "TotalCharges 0 after 72 months": "ACCEPTED (p=0.450)",
+      "raw-CSV blank TotalCharges (tenure 0)": "REJECTED (ValueError)"
+    },
+    "leaks": [
+      "tenure as text '3'",
+      "tenure as fraction 3.7",
+      "SeniorCitizen as bool True",
+      "TotalCharges 9000 after 1 month",
+      "TotalCharges 0 after 72 months"
+    ],
+    "verdict": "REJECTED"
+  }
+}
