@@ -25,6 +25,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import (
     HistGradientBoostingClassifier,
     RandomForestClassifier,
@@ -242,9 +243,11 @@ def fit_final_model(
     X_train: pd.DataFrame,
     y_train: pd.Series,
     model_name: str,
-) -> Pipeline:
+) -> CalibratedClassifierCV:
     """
-    Fit the selected pipeline on the complete training set.
+    Fit the selected pipeline on the complete training set, wrapped in
+    sigmoid calibration (5-fold) so predicted probabilities match real
+    churn rates despite class_weight="balanced".
     """
 
     models = build_models()
@@ -258,12 +261,18 @@ def fit_final_model(
         models[model_name]
     )
 
-    pipeline.fit(
+    calibrated = CalibratedClassifierCV(
+        pipeline,
+        method="sigmoid",
+        cv=5,
+    )
+
+    calibrated.fit(
         X_train,
         y_train,
     )
 
-    return pipeline
+    return calibrated
 
 
     # FINAL TEST EVALUATION

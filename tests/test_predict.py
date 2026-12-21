@@ -18,7 +18,10 @@ from src.predict import (
 
 def test_saved_pipeline_is_logistic_regression(pipeline):
     # The app and API only need scikit-learn; no XGBoost at runtime.
-    assert type(pipeline.named_steps["model"]).__name__ == "LogisticRegression"
+    assert type(pipeline).__name__ == "CalibratedClassifierCV"
+    for calibrated in pipeline.calibrated_classifiers_:
+        inner = calibrated.estimator.named_steps["model"]
+        assert type(inner).__name__ == "LogisticRegression"
 
 
 def test_load_pipeline_missing_file(tmp_path):
